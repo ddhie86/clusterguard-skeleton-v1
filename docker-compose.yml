@@ -1,0 +1,11 @@
+# Copyright (c) 2026 ClusterGuard Contributors
+# Licensed under the Apache License, Version 2.0.
+
+services:
+  db:
+    image: postgres:16
+    environment: {POSTGRES_USER: cg, POSTGRES_PASSWORD: cg_dev, POSTGRES_DB: clusterguard}
+    ports: ["127.0.0.1:5432:5432"]
+    volumes:
+      - ./clusterguard-backend/migrations/0001_init.up.sql:/docker-entrypoint-initdb.d/01.sql:ro
+      - ./db/seed_dev.sql:/docker-entrypoint-initdb.d/02.sql:ro
